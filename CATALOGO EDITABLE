@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Catálogo "La Granjita" (Editable)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f7f7f7;
+        }
+        .editable {
+            cursor: pointer;
+            border-bottom: 1px dashed #fdba74;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 p-8">
+
+    <div class="container mx-auto max-w-4xl bg-white rounded-xl shadow-lg p-6 md:p-12 mb-8">
+        <!-- Encabezado del Catálogo (Editable) -->
+        <div class="flex flex-col md:flex-row items-center md:items-start justify-center md:justify-start mb-8">
+            <img id="storeLogo" src="https://placehold.co/200x200/cccccc/333333?text=Logo" alt="Logo de la tienda" class="w-32 h-32 md:w-48 md:h-48 rounded-full shadow-md mb-4 md:mb-0 transform transition-transform hover:scale-105" onclick="document.getElementById('fileInput').click();" />
+            <div class="flex flex-col items-center md:items-start text-center md:text-left md:ml-8">
+                <h1 class="text-3xl md:text-5xl font-bold text-gray-800 mb-2">Catálogo de Productos</h1>
+                <p id="storeName" class="text-xl md:text-2xl text-gray-600 mb-4 editable" contenteditable="true">Mi Granjita</p>
+                <input type="file" id="fileInput" accept="image/*" class="hidden" />
+            </div>
+        </div>
+
+        <!-- Secciones de Productos (Editables) -->
+        <div class="space-y-8">
+            <!-- Carnes -->
+            <section class="bg-white rounded-xl p-6 shadow-md">
+                <h2 class="text-2xl md:text-3xl font-semibold text-gray-700 border-b-2 border-orange-500 pb-2 mb-4">Carnes</h2>
+                <div id="carnesList" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <div class="product-item bg-gray-50 rounded-lg p-4 shadow-sm flex flex-col items-center text-center transform transition-transform hover:scale-105 hover:shadow-lg">
+                        <img class="product-image w-24 h-24 rounded-full object-cover mb-2" src="https://placehold.co/96x96" alt="Producto de Carne" />
+                        <div class="flex-1 w-full">
+                            <h3 class="product-name font-bold text-lg editable" contenteditable="true">Carne de Res</h3>
+                            <p class="product-description text-gray-600 text-sm editable" contenteditable="true">Corte premium, fresco y listo para preparar.</p>
+                            <p class="product-price text-orange-600 font-semibold text-xl mt-2 editable" contenteditable="true">$12.50</p>
+                        </div>
+                        <button class="delete-btn text-red-500 hover:text-red-700 focus:outline-none mt-4">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                            </svg>
+                        </button>
+                        <button class="whatsapp-btn bg-green-500 text-white font-semibold py-2 px-4 rounded-full mt-2 shadow-sm hover:bg-green-600 transition-colors duration-300">
+                            Enviar por WhatsApp 📲
+                        </button>
+                    </div>
+                </div>
+                <button id="addCarnesBtn" class="bg-orange-600 text-white font-semibold py-2 px-6 rounded-full shadow-md hover:bg-orange-700 transition duration-300 ease-in-out mt-4">
+                    Añadir Carne
+                </button>
+            </section>
+
+            <!-- Empanizados -->
+            <section class="bg-white rounded-xl p-6 shadow-md">
+                <h2 class="text-2xl md:text-3xl font-semibold text-gray-700 border-b-2 border-orange-500 pb-2 mb-4">Empanizados</h2>
+                <div id="empanizadosList" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <div class="product-item bg-gray-50 rounded-lg p-4 shadow-sm flex flex-col items-center text-center transform transition-transform hover:scale-105 hover:shadow-lg">
+                        <img class="product-image w-24 h-24 rounded-full object-cover mb-2" src="https://placehold.co/96x96" alt="Producto Empanizado" />
+                        <div class="flex-1 w-full">
+                            <h3 class="product-name font-bold text-lg editable" contenteditable="true">Dedos de Pollo</h3>
+                            <p class="product-description text-gray-600 text-sm editable" contenteditable="true">Crujientes y deliciosos, perfectos para una comida rápida.</p>
+                            <p class="product-price text-orange-600 font-semibold text-xl mt-2 editable" contenteditable="true">$7.50</p>
+                        </div>
+                        <button class="delete-btn text-red-500 hover:text-red-700 focus:outline-none mt-4">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                            </svg>
+                        </button>
+                        <button class="whatsapp-btn bg-green-500 text-white font-semibold py-2 px-4 rounded-full mt-2 shadow-sm hover:bg-green-600 transition-colors duration-300">
+                            Enviar por WhatsApp 📲
+                        </button>
+                    </div>
+                </div>
+                <button id="addEmpanizadosBtn" class="bg-orange-600 text-white font-semibold py-2 px-6 rounded-full shadow-md hover:bg-orange-700 transition duration-300 ease-in-out mt-4">
+                    Añadir Empanizado
+                </button>
+            </section>
+        </div>
+        
+        <div class="flex flex-col md:flex-row items-center justify-center mt-12">
+            <button onclick="downloadCatalog()" class="bg-orange-500 text-white font-semibold py-3 px-8 rounded-full shadow-md hover:bg-orange-600 transition duration-300 ease-in-out">
+                Descargar Catálogo (PDF)
+            </button>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const addProduct = (listId) => {
+                const productList = document.getElementById(listId);
+                const newProduct = document.createElement('div');
+                newProduct.className = 'product-item bg-gray-50 rounded-lg p-4 shadow-sm flex flex-col items-center text-center transform transition-transform hover:scale-105 hover:shadow-lg';
+                newProduct.innerHTML = `
+                    <img class="product-image w-24 h-24 rounded-full object-cover mb-2" src="https://placehold.co/96x96" alt="Nuevo Producto" />
+                    <div class="flex-1 w-full">
+                        <h3 class="product-name font-bold text-lg editable" contenteditable="true">Nuevo Producto</h3>
+                        <p class="product-description text-gray-600 text-sm editable" contenteditable="true">Descripción del nuevo producto.</p>
+                        <p class="product-price text-orange-600 font-semibold text-xl mt-2 editable" contenteditable="true">$0.00</p>
+                    </div>
+                    <button class="delete-btn text-red-500 hover:text-red-700 focus:outline-none mt-4">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                        </svg>
+                    </button>
+                    <button class="whatsapp-btn bg-green-500 text-white font-semibold py-2 px-4 rounded-full mt-2 shadow-sm hover:bg-green-600 transition-colors duration-300">
+                        Enviar por WhatsApp 📲
+                    </button>
+                `;
+                productList.appendChild(newProduct);
+                addListeners(newProduct);
+            };
+
+            const addListeners = (element) => {
+                element.querySelector('.delete-btn').addEventListener('click', (e) => {
+                    e.target.closest('.product-item').remove();
+                });
+                element.querySelector('.whatsapp-btn').addEventListener('click', (e) => {
+                    const productItem = e.target.closest('.product-item');
+                    const productName = productItem.querySelector('.product-name').textContent;
+                    const productPrice = productItem.querySelector('.product-price').textContent;
+                    const message = `Hola, me interesa el producto "${productName}" con un precio de ${productPrice}. ¿Está disponible?`;
+                    const whatsappUrl = `https://wa.me/77882165?text=${encodeURIComponent(message)}`;
+                    window.open(whatsappUrl, '_blank');
+                });
+                element.querySelector('.product-image').addEventListener('click', () => {
+                    const fileInput = document.createElement('input');
+                    fileInput.type = 'file';
+                    fileInput.accept = 'image/*';
+                    fileInput.onchange = (e) => {
+                        const file = e.target.files[0];
+                        if (file) {
+                            const reader = new FileReader();
+                            reader.onload = (event) => {
+                                element.querySelector('.product-image').src = event.target.result;
+                            };
+                            reader.readAsDataURL(file);
+                        }
+                    };
+                    fileInput.click();
+                });
+            };
+
+            document.getElementById('addCarnesBtn').addEventListener('click', () => addProduct('carnesList'));
+            document.getElementById('addEmpanizadosBtn').addEventListener('click', () => addProduct('empanizadosList'));
+            // ... (Agregar más event listeners para otras secciones si las necesitas)
+            document.querySelectorAll('.product-item').forEach(addListeners);
+
+            document.getElementById('fileInput').addEventListener('change', (e) => {
+                const file = e.target.files[0];
+                if (file) {
+                    const reader = new FileReader();
+                    reader.onload = (event) => {
+                        document.getElementById('storeLogo').src = event.target.result;
+                    };
+                    reader.readAsDataURL(file);
+                }
+            });
+
+            window.downloadCatalog = async () => {
+                const { jsPDF } = window.jspdf;
+                const element = document.querySelector('.container');
+                document.querySelectorAll('button').forEach(btn => btn.style.display = 'none');
+                const canvas = await html2canvas(element, { scale: 2 });
+                const imgData = canvas.toDataURL('image/png');
+                const pdf = new jsPDF('p', 'mm', 'a4');
+                const imgWidth = 210;
+                const pageHeight = 297;
+                const imgHeight = (canvas.height * imgWidth) / canvas.width;
+                let heightLeft = imgHeight;
+                let position = 0;
+                pdf.addImage(imgData, 'PNG', 0, position, imgWidth, imgHeight);
+                heightLeft -= pageHeight;
+                while (heightLeft >= 0) {
+                    position = heightLeft - imgHeight;
+                    pdf.addPage();
+                    pdf.addImage(imgData, 'PNG', 0, position, imgWidth, imgHeight);
+                    heightLeft -= pageHeight;
+                }
+                pdf.save('catalogo_editable.pdf');
+                document.querySelectorAll('button').forEach(btn => btn.style.display = 'block');
+            };
+        });
+    </script>
+</body>
+</html>
